@@ -12,4 +12,6 @@ nf-core modules list local
 nf-core modules --git-remote git@gitlab.com:nf-core/modules-test.git install fastqc
 
 nf-core modules create
+
+nf-core modules lint <modulename>
 ```
