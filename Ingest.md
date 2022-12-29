@@ -1,10 +1,10 @@
 # Description
 
-Spec-d out a nextflow ingest pipeline modeled after zika, dengue, monkeypox, and ebola.
+Spec-d out a [nextflow](https://www.nextflow.io/docs/latest/getstarted.html) ingest pipeline modeled after zika, dengue, monkeypox, and ebola.
 
 # Instructions
 
-Assuming the user has a working install of nextflow:
+Assuming the user has a working install of [nextflow](https://www.nextflow.io/docs/latest/getstarted.html):
 
 ```
 nextflow -version
@@ -74,6 +74,6 @@ ls -ltr results
 #>   |_post_process_metadata/metadata.tsv # <= FINAL OUTPUT
 ```
 
-This pipeline is currently pulling Ebola sequences as an example, but could modified to pull a different virus by using a different NCBI Taxon ID:
+This pipeline is currently pulling Ebola sequences as an example, but feel free to modify the NCBI Taxon ID to a different virus:
 
 https://github.com/j23414/mini_nf/blob/f766ec8be26ae3998dc29d0908623c554ffef2c4/modules/ingest.nf#L420
