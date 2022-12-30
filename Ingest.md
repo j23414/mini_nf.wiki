@@ -2,6 +2,50 @@
 
 Spec-d out a [nextflow](https://www.nextflow.io/docs/latest/getstarted.html) ingest pipeline modeled after zika, dengue, monkeypox, and ebola.
 
+* [modules/ingest.nf#L418-L412](https://github.com/j23414/mini_nf/blob/8d7816e385cbce53efbc9273d2f7c56dc4e3cd85/modules/ingest.nf#L418-L452)
+
+<details><summary>view workflow</summary>
+
+```
+workflow {
+  general_geolocation_rules_ch = fetch_general_geolocation_rules()
+
+  fetch_from_genbank(186536) // Ebola NCBI TaxonID
+  | combine(channel.of('collected=date submitted=date_submitted genbank_accession=accession submitting_organization=institution'))
+  | transform_field_names
+  | transform_string_fields
+  | combine(channel.of('^.+\$')) // Escape dollarsigns in regex to bypass nextflow interpolation
+  | combine(channel.of('accession'))
+  | transform_strain_names
+  | combine(channel.of('date date_submitted updated'))
+  | combine(channel.of('%Y %Y-%m %Y-%m-%d %Y-%m-%dT%H:%M:%SZ'))
+  | transform_date_fields
+  | transform_genbank_location
+  | combine(channel.of('region country division location'))
+  | combine(channel.of('and d de del des di do en l la las le los nad of op sur the y'))
+  | combine(channel.of('USA'))
+  | transform_string_fields2
+  | combine(channel.of('authors'))
+  | combine(channel.of('?'))
+  | combine(channel.of('abbr_authors'))
+  | transform_authors
+  | combine(general_geolocation_rules_ch)
+  | apply_geolocation_rules
+  | combine(channel.of('https://raw.githubusercontent.com/nextstrain/ebola/ingest/ingest/source-data/annotations.tsv')) // what the heck is this?
+  | combine(channel.of('accession'))
+  | merge_user_metadata
+  | combine(channel.of('accession genbank_accession_rev strain strain_s viruslineage_ids date updated region country division location host date_submitted sra_accession abbr_authors reverse authors institution title publications'))
+  | combine(channel.of('accession'))
+  | combine(channel.of('sequence'))
+  | ndjson_to_tsv_and_fasta
+  | map { n -> n.get(1)}
+  | post_process_metadata
+  | view
+}
+```
+
+</details>
+
 # Instructions
 
 Assuming the user has a working install of [nextflow](https://www.nextflow.io/docs/latest/getstarted.html):
